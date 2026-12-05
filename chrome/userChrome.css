@@ -1253,4 +1253,14 @@ url("chrome://mozapps/content/handling/appChooser.xhtml") {
   font-size: 16px !important;
 }
 
+#appMenu-fxa-separator {
+  box-shadow: -4px 0 12px rgba(217, 70, 239, 0.10),
+               4px 0 12px rgba(0, 242, 254, 0.10) !important;
+}
+
+#appMenu-fxa-separator::before,
+toolbarseparator.proton-zap::before {
+  border-image: linear-gradient(90deg, #d946ef 0%, #8b5cf6 35%, #06b6d4 65%, #00f2fe 100%) 1 !important;
+  background: linear-gradient(90deg, #d946ef 0%, #8b5cf6 35%, #06b6d4 65%, #00f2fe 100%) !important;
+}
 
