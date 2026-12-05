@@ -51,3 +51,18 @@ Firefox css stylesheets for the dark space theme. Matching many more UI elements
 
 Thanks to @xarantolus for the container-tabs indicator.\
 Thanks to @nicoth-in for the dark space theme.
+
+
+---
+
+My Customized Version
+
+This is my personal customized version of StarryFox, originally created by "Sagar S" (https://github.com/sagars007).
+
+Original project: https://github.com/sagars007/starry-fox
+
+I modified the CSS to create my own Firefox theme.
+
+The original project's applicable licence and copyright notices are retained. Covered source code and modifications are distributed under the Mozilla Public License 2.0 (MPL-2.0).
+
+Please refer to the LICENSE file for details.
