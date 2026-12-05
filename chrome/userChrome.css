@@ -1,0 +1,1256 @@
+/* Remove tab close button. Appear on hover with smooth transitions */
+.tabbrowser-tab:not([pinned]) .tab-close-button {
+  display: -moz-box !important;
+  opacity: 0;
+  visibility: collapse !important;
+  transition: all 200ms ease-in-out, fill 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+.tabbrowser-tab:not([pinned]):hover .tab-close-button {
+  opacity: 1;
+  visibility: visible !important;
+  transition: all 200ms ease-in-out, fill 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+.tabbrowser-tab:not([pinned]):hover .tab-close-button:hover {
+  fill: #FF0000 !important;
+  transition: all 200ms ease-in-out, fill 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+/* Fix mask size */
+.tabbrowser-tab {
+  --tab-label-mask-size: 1em !important;
+}
+
+.close-icon {
+  transition: fill 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+.close-icon:hover {
+  fill: #FF0000 !important;
+}
+
+.tab-background {
+  border-radius: 4px !important;
+  border: transparent !important;
+}
+
+.tabbrowser-tab:is([visuallyselected], [multiselected]) > .tab-stack > .tab-background {
+  background: linear-gradient(to right, rgb(159,26,255,0.35), rgb(159,26,255,0.35), rgb(138,70,255,0.35), rgb(118,93,255,0.35), rgb(93,125,255,0.35), rgb(62,140,255,0.35), rgb(28,153,255,0.35), rgb(0,165,255,0.35), rgb(0,180,255,0.35), rgb(0,195,255,0.35), rgb(0,208,255,0.35), rgb(0,221,255,0.35)) no-repeat !important;
+}
+
+/* Container indicator bar to the sides of the tab */
+#tabbrowser-tabs .tab-context-line {
+  display: none;
+}
+
+.tabbrowser-tab[class*="identity-color-"] .tab-background {
+  border-right: solid 2px var(--identity-icon-color) !important;
+  border-left: solid 2px var(--identity-icon-color) !important;
+  transition: all .15s ease-in-out !important;
+}
+
+.tabbrowser-tab[class*="identity-color-"] .tab-background[selected="true"] {
+  border-right: solid 4px var(--identity-icon-color) !important;
+  border-left: solid 4px var(--identity-icon-color) !important;
+}
+
+/* Container tab label color when selected */
+.tabbrowser-tab[class*="identity-color-"] .tab-label {
+  color: var(--identity-tab-color) !important;
+}
+
+/* Unread tabs */
+.tabbrowser-tab[titlechanged]:not([selected="true"]) .tab-label {
+  font-style: italic !important;
+  color: #00DDFF !important;
+}
+
+.tabbrowser-tab[busy]:not([selected="true"]) .tab-label {
+  font-style: italic !important;
+  color: #00DDFF !important;
+}
+
+menupopup > menuitem,
+menupopup > menu {
+  border-radius: 4px !important;
+  margin-left: 4px !important;
+  margin-right: 4px !important;
+}
+
+/** Menu top items border and padding */
+menugroup > menuitem:first-child {
+  border-radius: 4px !important;
+  padding-left: 4px !important;
+}
+
+menugroup > menuitem:last-child {
+  border-radius: 4px !important;
+  padding-right: 4px !important;
+}
+
+menugroup > menuitem {
+  border-radius: 4px !important;
+}
+
+menugroup > menuitem > hbox > image {
+  border-radius: 4px !important;
+}
+
+.panel-header > .subviewbutton {
+  border-radius: 4px !important;
+}
+
+menupopup > menuitem,
+menupopup > menu {
+  padding-block: 2px !important;
+  min-height: unset !important;
+}
+
+toolbarbutton {
+  --arrowpanel-menuitem-padding: 2px 8px;
+}
+
+/* Autocomplete dropdown rounded style */
+#PopupAutoComplete > richlistbox > richlistitem {
+  border-radius: 4px !important;
+}
+
+.autocomplete-richlistbox {
+  margin: 4px !important;
+  color: var(--arrowpanel-color, Field) !important;
+}
+
+/* FINDBAR CODE */
+findbar {
+  -moz-box-ordinal-group: 0;
+  margin-bottom: -32px;
+  position: relative;
+  border-top-width: 0 !important;
+  padding: 0 !important;
+  transition: transform 82ms linear, opacity 82ms linear 32ms !important;
+  background: none !important;
+  pointer-events: none;
+  z-index: 1;
+  margin-right: 16px;
+}
+
+.findbar-container > .findbar-find-fast {
+  padding: var(--toolbarbutton-inner-padding) 1px;
+  margin: 0 !important;
+}
+
+findbar[hidden] {
+  transform: translateY(-30px);
+}
+
+findbar > .findbar-container,
+findbar > .close-icon {
+  border: 1px transparent;
+  background: var(--uc-light-bkgnd-color,var(--toolbar-bgcolor)) !important;
+  pointer-events: auto;
+}
+
+findbar > .findbar-container {
+  -moz-box-direction: reverse;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.findbar-find-status {
+  display: -moz-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -moz-box-flex: 1;
+}
+
+.findbar-closebutton {
+  margin: 0 !important;
+  border-top-right-radius: 4px !important;
+  border-bottom-right-radius: 4px !important;
+  border-top-left-radius: 0px !important;
+  border-bottom-left-radius: 0px !important;
+  padding: 5px !important;
+}
+
+.findbar-closebutton > image {
+  padding: 3px;
+}
+
+.findbar-closebutton:hover > image {
+  background: var(--toolbarbutton-hover-background) !important;
+  border-radius: 4px;
+}
+
+findbar > .findbar-container > hbox {
+  margin: 0 5px;
+}
+
+findbar::before {
+  content: "";
+  display: -moz-box;
+  -moz-box-flex: 100;
+}
+
+.findbar-textbox {
+  border-radius: 4px !important;
+  border: transparent !important;
+  --focus-outline-color: transparent !important;
+  margin-bottom: 2px !important;
+  background-position: bottom !important;
+  background-size: auto 2px !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, rgb(159, 26, 255, 0.7), rgb(159, 26, 255, 0.7), rgb(138, 70, 255, 0.7), rgb(118, 93, 255, 0.7), rgb(93, 125, 255, 0.7), rgb(62, 140, 255, 0.7), rgb(28, 153, 255, 0.7), rgb(0, 165, 255, 0.7), rgb(0, 180, 255, 0.7), rgb(0, 195, 255, 0.7), rgb(0, 208, 255, 0.7), rgb(0, 221, 255, 0.7)) !important;
+}
+
+.findbar-textbox:focus {
+  border-radius: 4px !important;
+  border: transparent !important;
+  --focus-outline-color: transparent !important;
+  background-color: rgb(17, 17, 17) !important;
+}
+
+/* Searchbar in navbar */
+#searchbar {
+  border-radius: 4px !important;
+  border: transparent !important;
+  margin-bottom: 2px !important;
+  background-position: bottom !important;
+  background-size: auto 2px !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, rgb(159, 26, 255, 0.7), rgb(159, 26, 255, 0.7), rgb(138, 70, 255, 0.7), rgb(118, 93, 255, 0.7), rgb(93, 125, 255, 0.7), rgb(62, 140, 255, 0.7), rgb(28, 153, 255, 0.7), rgb(0, 165, 255, 0.7), rgb(0, 180, 255, 0.7), rgb(0, 195, 255, 0.7), rgb(0, 208, 255, 0.7), rgb(0, 221, 255, 0.7)) !important;
+}
+
+.search-panel-tree > .autocomplete-richlistitem:hover {
+  border-radius: 4px !important;
+}
+
+.search-panel-current-engine {
+  margin-left: 4px !important;
+  margin-right: 4px !important;
+}
+
+#searchbar-one-offs-header-label {
+  display: none !important;
+}
+
+#sidebar-search-container #search-box {
+  -moz-appearance: none !important;
+  background-color: #000000 !important;
+  border-radius: 4px !important;
+  margin-bottom: 2px !important;
+  background-position: bottom !important;
+  background-size: auto 2px !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, rgb(159, 26, 255, 0.7), rgb(159, 26, 255, 0.7), rgb(138, 70, 255, 0.7), rgb(118, 93, 255, 0.7), rgb(93, 125, 255, 0.7), rgb(62, 140, 255, 0.7), rgb(28, 153, 255, 0.7), rgb(0, 165, 255, 0.7), rgb(0, 180, 255, 0.7), rgb(0, 195, 255, 0.7), rgb(0, 208, 255, 0.7), rgb(0, 221, 255, 0.7)) !important;
+}
+
+#sidebar-search-container #search-box:focus {
+  -moz-appearance: none !important;
+  background-color: rgb(17, 17, 17) !important;
+  border-radius: 4px !important;
+  margin-bottom: 2px !important;
+  background-position: bottom !important;
+  background-size: auto 2px !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, rgb(159, 26, 255, 0.7), rgb(159, 26, 255, 0.7), rgb(138, 70, 255, 0.7), rgb(118, 93, 255, 0.7), rgb(93, 125, 255, 0.7), rgb(62, 140, 255, 0.7), rgb(28, 153, 255, 0.7), rgb(0, 165, 255, 0.7), rgb(0, 180, 255, 0.7), rgb(0, 195, 255, 0.7), rgb(0, 208, 255, 0.7), rgb(0, 221, 255, 0.7)) !important;
+}
+
+.sidebar-splitter {
+  display: none !important;
+}
+
+/* Sidebar view button */
+#viewButton {
+  background-color: #000000 !important;
+  border-radius: 4px !important;
+  transition: background-color 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+#viewButton:hover {
+  background-color: #313131 !important;
+}
+
+#sidebar-box #sidebar-header #sidebar-switcher-target {
+  transition: background-color 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+#sidebar-box #sidebar-header #sidebar-switcher-target:hover,
+#sidebar-box #sidebar-header #sidebar-switcher-target.active {
+  background-color: #313131 !important;
+}
+
+/* Sidebar item hover and selection rounded */
+treechildren::-moz-tree-row,
+treechildren::-moz-tree-cell {
+  border-radius: 4px !important;
+}
+
+/* Synced tabs sidebar item hover and selection rounded */
+.item-title-container {
+  border-radius: 4px !important;
+  margin-left: 4px !important;
+  margin-right: 4px !important;
+}
+
+/* Search textbox of synced tabs sidebar */
+search-textbox {
+  -moz-appearance: none !important;
+  --focus-outline-color: transparent !important;
+  background-color: #000000 !important;
+  border-radius: 4px !important;
+  border: transparent !important;
+  margin-bottom: 2px !important;
+  background-position: bottom !important;
+  background-size: auto 2px !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, rgb(159, 26, 255, 0.7), rgb(159, 26, 255, 0.7), rgb(138, 70, 255, 0.7), rgb(118, 93, 255, 0.7), rgb(93, 125, 255, 0.7), rgb(62, 140, 255, 0.7), rgb(28, 153, 255, 0.7), rgb(0, 165, 255, 0.7), rgb(0, 180, 255, 0.7), rgb(0, 195, 255, 0.7), rgb(0, 208, 255, 0.7), rgb(0, 221, 255, 0.7)) !important;
+}
+
+search-textbox:focus {
+  -moz-appearance: none !important;
+  background-color: rgb(17, 17, 17) !important;
+  border-radius: 4px !important;
+  border: transparent !important;
+  margin-bottom: 2px !important;
+  background-position: bottom !important;
+  background-size: auto 2px !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, rgb(159, 26, 255, 0.7), rgb(159, 26, 255, 0.7), rgb(138, 70, 255, 0.7), rgb(118, 93, 255, 0.7), rgb(93, 125, 255, 0.7), rgb(62, 140, 255, 0.7), rgb(28, 153, 255, 0.7), rgb(0, 165, 255, 0.7), rgb(0, 180, 255, 0.7), rgb(0, 195, 255, 0.7), rgb(0, 208, 255, 0.7), rgb(0, 221, 255, 0.7)) !important;
+}
+
+#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down {
+  border: transparent !important;
+  border-radius: 4px !important;
+}
+
+@-moz-document url("chrome://browser/content/places/bookmarkProperties.xhtml") {
+  dialog[subdialog] {
+    background-color: #101010 !important;
+  }
+  .titleIcon {
+    background-color: transparent !important;
+  }
+}
+
+@-moz-document url("chrome://browser/content/places/bookmarkProperties2.xhtml") {
+  dialog[subdialog] {
+    background-color: #101010 !important;
+  }
+  .titleIcon {
+    background-color: transparent !important;
+  }
+}
+
+/* Context menu colors match arrowpanel colors */
+menupopup {
+  --panel-color: var(--arrowpanel-color, Field) !important;
+  --panel-border-color: var(--arrowpanel-border-color,Field) !important;
+  --panel-background: var(--arrowpanel-background, Field) !important;
+  --menuitem-hover-background-color: var(--panel-item-hover-bgcolor, Field) !important;
+  --menuitem-disabled-hover-background-color: var(--panel-item-hover-bgcolor, Field) !important;
+  --menu-color: var(--arrowpanel-color,Field) !important;
+  --menu-disabled-color: color-mix(in srgb, var(--arrowpanel-background,Field) 65%, var(--lwt-tab-text,Field)) !important;
+  --menu-border-color: var(--panel-separator-color,Field) !important;
+}
+
+#textbox-contextmenu {
+  --panel-color: rgba(255, 255, 255, 0.8) !important;
+  --panel-border-color: rgb(48, 48, 48) !important;
+  --panel-background: #101010 !important;
+  --menuitem-hover-background-color: #313131 !important;
+  --menuitem-disabled-hover-background-color: #1f1f1f !important;
+  --menu-color: rgba(255, 255, 255, 0.8) !important;
+  --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+  --menu-border-color: var(--panel-separator-color,Field) !important;
+}
+
+/* Fix background of some popup menus like in pdf viewer zoom menu */
+menu:not([_moz-menuactive="true"]), menuitem:not([_moz-menuactive="true"]) {
+  --content-select-background-image: none !important;
+}
+
+/* Fixes menu color for websites */
+#ContentSelectDropdown > menupopup {
+  background-color: transparent !important;
+  --content-select-background-image: none !important;
+  --panel-background: var(--arrowpanel-background, Field) !important;
+  --panel-color: var(--arrowpanel-color, Field) !important;
+}
+
+@-moz-document url("chrome://browser/content/places/bookmarksSidebar.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://browser/content/places/historySidebar.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://browser/content/syncedtabs/sidebar.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://browser/content/places/places.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://browser/content/pageinfo/pageInfo.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://devtools/content/webconsole/index.html") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://devtools/content/framework/toolbox-window.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+}
+
+@-moz-document url("chrome://mozapps/content/downloads/unknownContentType.xhtml") {
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+
+  #openHandler {
+    -moz-appearance: none !important;
+    background: #101010 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 4px !important;
+    transition: background 300ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+  }
+
+  #openHandler:hover {
+    background: #313131 !important;
+  }
+
+  #openHandlerBox {
+    -moz-appearance: none !important;
+    background: #101010 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgb(48, 48, 48) !important;
+    border-radius: 4px !important;
+  }
+}
+
+@-moz-document url("chrome://global/content/appPicker.xhtml") {
+  #app-picker-listbox {
+    border-radius: 4px !important;
+  }
+
+  #app-picker-listbox > richlistitem {
+    border-radius: 4px !important;
+  }
+
+  richlistbox {
+    border-radius: 4px !important;
+  }
+}
+
+/* Customize Nightly Page */
+#customization-done-button:is(:active, :hover):not([disabled]) {
+  background-color: color-mix(in srgb, black 10%, -moz-accent-color) !important;
+}
+
+#customization-done-button {
+  border-radius: 4px !important;
+  border-color: transparent !important;
+  background-color: -moz-accent-color !important;
+}
+
+#customization-reset-button {
+  color: #fff !important;
+  border-radius: 4px !important;
+  border-color: #313131 !important;
+  background-color: #2a2a2a !important;
+}
+
+#customization-reset-button:is(:active, :hover):not([disabled]) {
+  background-color: #313131 !important;
+}
+
+#customization-toolbar-visibility-button {
+  color: #fff !important;
+  border-radius: 4px !important;
+  border-color: #313131 !important;
+  background-color: #2a2a2a !important;
+}
+
+#customization-toolbar-visibility-button:is(:active, :hover):not([disabled]) {
+  background-color: #313131 !important;
+}
+
+#customization-uidensity-button {
+  color: #fff !important;
+  border-radius: 4px !important;
+  border-color: #313131 !important;
+  background-color: #2a2a2a !important;
+}
+
+#customization-uidensity-button:is(:active, :hover):not([disabled]) {
+  background-color: #313131 !important;
+}
+
+#customization-undo-reset-button {
+  color: #fff !important;
+  border-radius: 4px !important;
+  border-color: #313131 !important;
+  background-color: #2a2a2a !important;
+}
+
+#customization-undo-reset-button:is(:active, :hover):not([disabled]) {
+  background-color: #313131 !important;
+}
+
+/* ULTRA COMPACT MODE */
+:root {
+  --tab-block-margin: 3px 3px !important;
+}
+
+.tabbrowser-tab {
+  min-height: 30px !important;
+}
+
+#tabbrowser-arrowscrollbox {
+  --tab-min-height: 34px !important;
+  max-height: var(--tab-min-height);
+}
+
+.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected="true"]), 
+.tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected="true"]) {
+  background-position-x: left 2px !important;
+  background-position-y: bottom 12.5px !important;
+}
+
+@-moz-document url("chrome://mozapps/content/handling/permissionDialog.xhtml"),
+url("chrome://mozapps/content/handling/appChooser.xhtml") {
+  .dialog-content-box {
+    background-color: #101010 !important;
+  }
+  #handling {
+    background-color: #101010 !important;
+  }
+  richlistitem {
+    border-radius: 4px !important;
+    margin: 4px !important;
+  }
+}
+
+/* HTML5 Dark Mode Web Notifications */
+@-moz-document url("chrome://global/content/alerts/alert.xhtml") {
+  #alertBox {
+    border-color: rgba(48, 48, 48, .4) !important;
+    border-radius: 4px !important;
+    background-color: #101010 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+
+  #alertSourceLabel {
+    color: #9400ff !important;
+  }
+
+  #alertSettings {
+    -moz-context-properties: fill, fill-opacity !important;
+    padding: 3px !important;
+    margin: 0px 2px -3px 0px !important;
+    color: inherit !important;
+    border-radius: 4px !important;
+    transform: scale(0.91, 0.91) !important;
+  }
+
+  #alertSettings:hover, #alertSettings[open] {
+    background-color: #313131 !important;
+  }
+
+  menupopup {
+    --panel-color: rgba(255, 255, 255, 0.8) !important;
+    --panel-border-color: rgb(48, 48, 48) !important;
+    --panel-background: #101010 !important;
+    --menuitem-hover-background-color: #313131 !important;
+    --menuitem-disabled-hover-background-color: #1f1f1f !important;
+    --menu-color: rgba(255, 255, 255, 0.8) !important;
+    --menu-disabled-color: color-mix(in srgb, #101010 65%, rgb(255, 255, 255)) !important;
+    --menu-border-color: var(--panel-separator-color,Field) !important;
+  }
+
+  #alertImage {
+    border-radius: 4px !important;
+  }
+}
+
+/* Confirmation Notifications */
+#confirmation-hint {
+  --arrowpanel-background: #9400ff !important;
+  --arrowpanel-border-color: #9400ff !important;
+}
+
+/* Titlebar Window Controls */
+.titlebar-buttonbox-container .titlebar-button .toolbarbutton-icon {
+  stroke: #9400ff;
+}
+
+.titlebar-buttonbox-container .titlebar-button.titlebar-close .toolbarbutton-icon {
+  stroke: #00DDFF;
+}
+
+.titlebar-buttonbox-container .titlebar-button.titlebar-close:hover .toolbarbutton-icon {
+  stroke: #ffffff;
+}
+
+/* Prevent white flash during page load */
+@-moz-document url(chrome://browser/content/browser.xhtml) {
+  #main-window,
+  browser[type="content-primary"],
+  browser[type="content"],
+  tabbrowser#content,
+  #content,
+  browser[type="content"] > html {
+    background: #000000 !important;
+  }
+}
+
+/* Replacement Tab Icon */
+.tabbrowser-tab .tab-icon-image[src="chrome://branding/content/icon32.png"] {
+  content: url("images/nightly-logo.png") !important;
+}
+
+#urlbar-background, 
+.urlbar-input-container {
+  /* Exact color extraction: Purple/Pink (left) -> Vivid Blue -> Bright Cyan (right) */
+  background: 
+    linear-gradient(rgba(13, 11, 28, 0.8), rgba(13, 11, 28, 0.8)) padding-box,
+    linear-gradient(90deg, #d946ef 0%, #8b5cf6 35%, #06b6d4 75%, #00f2fe 100%) border-box !important;
+  
+  border: 1.5px solid transparent !important;
+  border-radius: 6px !important;
+  
+  /* Dual ambient glow: Magenta shadow on left, Cyan shadow on right */
+  box-shadow: -4px 0 12px rgba(217, 70, 239, 0.2), 
+               4px 0 12px rgba(0, 242, 254, 0.2) !important;
+}
+/* Make all row bases clean and transparent */
+.urlbarView-row,
+.urlbarView-row-inner {
+  background: transparent !important;
+}
+
+/* Force dark black highlight on ANY row when selected or hovered (including the 1st line) */
+.urlbarView-row:hover .urlbarView-row-inner,
+.urlbarView-row[selected] .urlbarView-row-inner,
+.urlbarView-row[first-search-result]:hover .urlbarView-row-inner,
+.urlbarView-row[first-search-result][selected] .urlbarView-row-inner {
+  background-color: rgba(0, 0, 0, 0.100) !important;
+  border-radius: 6px !important;
+}
+
+/* =========================================================
+   URLBAR + DROPDOWN
+   FIREFOX NOVA
+   ========================================================= */
+
+:root {
+    --dropdown-opacity: 0.90;
+
+    --urlbar-bg:
+        linear-gradient(
+            90deg,
+            rgba(38, 16, 65, 0.96) 0%,
+            rgba(25, 32, 68, 0.96) 40%,
+            rgba(10, 48, 66, 0.96) 75%,
+            rgba(8, 58, 72, 0.96) 100%
+        );
+
+    --dropdown-bg:
+        linear-gradient(
+            90deg,
+            rgba(42, 23, 67, 0.70) 0%,
+            rgba(31, 32, 68, 0.70) 40%,
+            rgba(15, 53, 69, 0.70) 75%,
+            rgba(12, 59, 72, 0.70) 100%
+        );
+
+    --border-gradient:
+        linear-gradient(
+            90deg,
+            #b259f1 0%,
+            #765fc1 30%,
+            #287fc4 65%,
+            #48daf1 100%
+        );
+}
+
+
+/* =========================================================
+   URL BAR
+   ========================================================= */
+
+#urlbar {
+    --urlbar-height: 36px !important;
+}
+
+#urlbar-container {
+    align-items: center !important;
+}
+
+
+/*
+ * URL BAR BACKGROUND
+ *
+ * First layer = actual dark gradient
+ * Second layer = gradient border
+ */
+
+#urlbar > #urlbar-background {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(42, 23, 67, 0.80) 0%,
+            rgba(32, 30, 69, 0.80) 35%,
+            rgba(18, 55, 72, 0.80) 70%,
+            rgba(12, 59, 72, 0.80) 100%
+        ) !important;
+
+    border: 2px solid rgba(72, 218, 241, 0.70) !important;
+    border-radius: 7px !important;
+
+    box-shadow:
+        0 0 0 1px rgba(0, 210, 255, 0.35),
+        0 0 10px rgba(0, 210, 255, 0.12) !important;
+}
+
+
+/* URL BAR TEXT */
+
+#urlbar-input {
+    color: #f5f5f5 !important;
+    font-size: 18px !important;
+    caret-color: white !important;
+}
+
+#urlbar-search-mode-indicator {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   NOVA DROPDOWN
+   ========================================================= */
+
+
+/*
+ * Firefox Nova adds a negative margin to .urlbarView.
+ * Reset it so our border follows the popup exactly.
+ */
+
+#urlbar > .urlbarView {
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+
+    overflow: hidden !important;
+
+    border: 1px solid transparent !important;
+
+    border-radius: 0 0 7px 7px !important;
+
+    /*
+     * DARK GRADIENT + GRADIENT BORDER
+     */
+
+  background:
+    linear-gradient(
+        90deg,
+        rgba(42, 23, 67, 0.90) 0%,
+        rgba(32, 30, 69, 0.90) 35%,
+        rgba(18, 55, 72, 0.90) 70%,
+        rgba(12, 59, 72, 0.90) 100%
+    ) padding-box,
+    var(--border-gradient) border-box !important;
+
+    background-color: transparent !important;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.35) !important;
+
+    backdrop-filter: blur(12px) !important;
+
+    z-index: 9999 !important;
+}
+
+
+/* =========================================================
+   RESULTS CONTAINER
+   ========================================================= */
+
+#urlbarView-results,
+#urlbar-results,
+.urlbarView-results {
+
+    background: transparent !important;
+
+    border: 1px solid transparent !important;
+
+    box-shadow: none !important;
+
+    margin: 0 !important;
+
+    padding: 5px 0 !important;
+}
+
+
+/* =========================================================
+   NOVA ROWS
+   ========================================================= */
+
+/*
+ * IMPORTANT:
+ * Nova puts the hover/selected background on the ROW itself.
+ * Don't force a solid background on .urlbarView-row-inner.
+ */
+
+.urlbarView-row {
+
+    background-color: transparent !important;
+
+    color: #f1f1f1 !important;
+
+    border-radius: 5px !important;
+
+    /*
+     * Keep Nova's gutter.
+     */
+
+    background-clip: content-box !important;
+}
+
+
+/* =========================================================
+   ROW INNER
+   ========================================================= */
+
+.urlbarView-row-inner {
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+    border-radius: 5px !important;
+}
+
+
+
+
+/* =========================================================
+   URLBAR DROPDOWN — SAME MOUSE + KEYBOARD SELECTION
+   ========================================================= */
+
+/* Completely remove Firefox/Nova's built-in row effects */
+#urlbar > .urlbarView .urlbarView-row,
+#urlbar > .urlbarView .urlbarView-row-inner {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* SAME GRADIENT for mouse hover AND keyboard selection */
+#urlbar > .urlbarView .urlbarView-row:hover,
+#urlbar > .urlbarView .urlbarView-row[selected],
+#urlbar > .urlbarView .urlbarView-row:focus,
+#urlbar > .urlbarView .urlbarView-row:focus-visible {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(75, 35, 105, 0.100),
+            rgba(17, 76, 91, 0.100)
+        ) !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Prevent the inner element from adding the white/bright border */
+#urlbar > .urlbarView .urlbarView-row-inner,
+#urlbar > .urlbarView .urlbarView-row-inner:hover,
+#urlbar > .urlbarView .urlbarView-row-inner:focus,
+#urlbar > .urlbarView .urlbarView-row-inner:focus-visible {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+
+
+/* =========================================================
+   REMOVE BLACK SEAM BETWEEN URLBAR + DROPDOWN
+   ========================================================= */
+
+#urlbar[open] > #urlbar-background {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+#urlbar[open] > .urlbarView {
+    border-top: 0 !important;
+    margin-top: -1px !important;
+}
+
+#urlbar[open] > .urlbarView > .urlbarView-background {
+    border-top: 0 !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+.urlbarView-title {
+
+    color: #eeeeee !important;
+
+    font-size: 16px !important;
+}
+
+.urlbarView-url {
+
+    color: #bdbdbd !important;
+
+    font-size: 16px !important;
+}
+
+
+.urlbarView-row[selected] .urlbarView-title,
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row[selected] .urlbarView-action {
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   FAVICONS
+   ========================================================= */
+
+.urlbarView-favicon {
+
+    width: 20px !important;
+    height: 20px !important;
+
+    margin-inline-end: 9px !important;
+}
+
+
+/* =========================================================
+   SEARCH ENGINE BUTTONS
+   ========================================================= */
+
+.search-one-offs {
+
+    background: transparent !important;
+
+    border-top:
+        1px solid rgba(255,255,255,0.12) !important;
+
+    padding: 7px 8px !important;
+}
+
+
+.searchbar-engine-one-off-item {
+
+    border-radius: 5px !important;
+}
+
+
+.searchbar-engine-one-off-item:hover {
+
+    background:
+        rgba(255,255,255,0.10) !important;
+}
+
+
+.searchbar-engine-one-off-item[selected] {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(102,38,142,.85),
+            rgba(20,91,112,.85)
+        ) !important;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+#urlbarView-results scrollbar {
+
+    width: 8px !important;
+}
+
+#urlbarView-results scrollbarthumb {
+
+    background:
+        rgba(255,255,255,0.50) !important;
+
+    border-radius: 10px !important;
+}
+
+#urlbarView-results scrollbartrack {
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   URL BAR OPEN STATE
+   ========================================================= */
+
+#urlbar[open] > #urlbar-background {
+
+    border-radius: 7px 7px 0 0 !important;
+
+    border-bottom-color: transparent !important;
+
+    box-shadow:
+        -4px 0 12px rgba(217, 70, 239, 0.18),
+         4px 0 12px rgba(0, 242, 254, 0.18) !important;
+}
+/* ---------- TAB ACCENT ---------- */
+
+.tabbrowser-tab[selected="true"] .tab-background {
+    border-top: 2px solid #ffd166 !important;
+}
+
+@-moz-document url-prefix("about:newtab"),
+               url-prefix("about:home") {
+
+    body {
+        background-image: url("images/Animation_Of_Stars-25-fps-compress.gif") !important;
+
+        animation: gif-startup-fix 0.01s !important;
+    }
+
+    @keyframes gif-startup-fix {
+        from {
+            opacity: 0.999;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+#navigator-toolbox {
+    background: rgba(0, 0, 0, 0) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+#navigator-toolbox::before,
+#navigator-toolbox::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* =========================================================
+   FIX NOVA URLBAR DROPDOWN GRADIENT
+   Firefox 157+
+   ========================================================= */
+
+#urlbar > .urlbarView > .urlbarView-background {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(42, 23, 67, 0.90) 0%,
+            rgba(32, 30, 69, 0.90) 35%,
+            rgba(18, 55, 72, 0.90) 70%,
+            rgba(12, 59, 72, 0.90) 100%
+        ) !important;
+
+    background-color: transparent !important;
+
+    border: 1px solid transparent !important;
+
+    border-radius: 0 0 7px 7px !important;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.35) !important;
+
+    backdrop-filter: blur(12px) !important;
+}
+
+
+/* Keep the gradient visible through the results */
+
+#urlbar > .urlbarView .urlbarView-row {
+
+    background-color: transparent !important;
+}
+
+
+/* KEYBOARD selected suggestion */
+
+#urlbar > .urlbarView .urlbarView-row[selected] {
+
+    background:
+        #151922 !important;
+}
+
+
+/* MOUSE Hover */
+
+#urlbar > .urlbarView .urlbarView-row[row-selectable]:hover {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(75, 35, 105, 0.99),
+            rgba(17, 76, 91, 0.99)
+        ) !important;
+}
+
+/* Prevent translucent breakout expansion */
+:root,
+#urlbar {
+  --urlbar-background-overhang-open: 0px !important;
+  --urlbar-input-growth-open-inline: 0px !important;
+  --urlbar-input-growth-open-block: 0px !important;
+
+  /* Preserve gradient background */
+  --urlbarView-joint-background-outset-inline:
+    var(--urlbarView-margin-inline) !important;
+  --urlbarView-joint-background-outset-block:
+    var(--urlbarView-margin-block) !important;
+}
+
+
+/* FORCE URLBAR AND DROPDOWN TO TOUCH */
+
+#urlbar[open] {
+    overflow: visible !important;
+}
+
+#urlbar[open] > #urlbar-background {
+    bottom: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 7px 7px 0 0 !important;
+}
+
+#urlbar[open] > .urlbarView {
+    margin: -1px 0 0 !important;
+    padding: 0 !important;
+    transform: translateY(0) !important;
+    border-top: 0 !important;
+}
+
+#urlbar[open] > .urlbarView > .urlbarView-background {
+    margin: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 0 7px 7px !important;
+}
+
+/* Remove possible internal top spacing */
+#urlbar[open] .urlbarView-body-inner,
+#urlbar[open] #urlbarView-results {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+#urlbar > #urlbar-background {
+    box-shadow:
+        0 0 8px rgba(0, 210, 255, 0.12) !important;
+}
+
+/* Target the dropdown container and its inner text spans directly */
+#urlbar .urlbarView-body-outer,
+#urlbar-results .urlbarView-row,
+#urlbar-results .urlbarView-title,
+#urlbar-results .urlbarView-title-separator,
+#urlbar-results .urlbarView-action {
+  font-size: 18px !important;
+}
+
+#urlbar-results .urlbarView-url {
+  font-size: 16px !important;
+}
+
+
